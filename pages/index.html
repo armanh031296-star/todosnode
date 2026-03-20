@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="centerBox">
+        <div class="registerBox">
+            <h3>register</h3>
+
+            <form action="" id="formForregister">
+                <input type="text" name="name" placeholder="name">
+                <input type="email" name="email" placeholder="email">
+                <input type="password" name="password" placeholder="password">
+                <button>send</button>
+            </form>
+
+        </div>
+
+        <div class="loginBox">
+             <h3>login</h3>
+            <form action="" id="formForlogin">
+              
+                <input type="email" name="email" placeholder="email">
+                <input type="password" name="password" placeholder="password">
+                <button>send</button>
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+      const formForregister = document.getElementById("formForregister")
+
+      const formForlogin = document.getElementById("formForlogin")
+
+      formForregister.addEventListener("submit",(e)=>{
+        e.preventDefault()
+
+        const name = e.target.name.value
+        const email = e.target.email.value
+        const password = e.target.password.value
+
+
+        fetch("http://localhost:3000/auth/register",{
+            method:"POST",
+            headers:{
+                "content-type":"application/json"
+            },
+            body: JSON.stringify({
+                name,
+                email,
+                password
+            })
+        }).then(res=>res.json()).then(res=>console.log(res)).catch(err=>console.log(err))
+
+      })
+        
+      formForlogin.addEventListener("submit",(e)=>{
+        e.preventDefault()
+
+        const email = e.target.email.value
+
+        const password = e.target.password.value
+
+         fetch("http://localhost:3000/auth/login",{
+            method:"POST",
+            headers:{
+                "content-type":"application/json"
+            },
+            body: JSON.stringify({
+                email,
+                password
+            })
+        }).then(res=>res.json()).then(res=> {
+            console.log(res)
+            if(res.message ==="welcome"){
+              window.location.href= "/api/home"
+            }
+        }).catch(err=>console.log(err))
+
+
+      })
+
+    </script>
+</body>
+</html>
